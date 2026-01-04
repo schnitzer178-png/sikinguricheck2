@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資金繰りの『抜け漏れ』をゼロにするための20項目チェックリスト</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+        
+        .header .author {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .intro {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .intro h2 {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .intro p {
+            font-size: 15px;
+            color: #555;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title .icon {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist-item {
+            background: #ffffff;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .checklist-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .checklist-item label {
+            font-size: 16px;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .checklist-item.checked {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+        
+        .checklist-item.checked label {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .progress-bar-container {
+            background: #f1f3f4;
+            border-radius: 10px;
+            height: 30px;
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #667eea;
+        }
+        
+        .footer h3 {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .footer p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .footer .book-info {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 20px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .checklist-item:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .checklist-item label {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 資金繰りの『抜け漏れ』をゼロにするための<br>20項目チェックリスト</h1>
+            <p class="subtitle">〜黒字倒産を防ぎ、資金ショートの不安から解放されるために〜</p>
+            <p class="author">著者：成瀬歩</p>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <h2>💡 このチェックリストの使い方</h2>
+                <p>この20項目のチェックリストは、資金繰りで見落としがちなポイントを網羅しています。<strong>週に1回</strong>、このリストを確認することで、資金ショートのリスクを大幅に減らすことができます。チェックボックスをクリックして、実行済みの項目を記録していきましょう。</p>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar">0% 完了</div>
+            </div>
+            
+            <!-- セクション1：日次・週次の確認項目 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">📅</span> セクション1：日次・週次の確認項目</h2>
+                <ul class="checklist">
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item1" onchange="updateProgress()">
+                        <label for="item1">①【毎日】銀行残高を確認し、前日との増減を把握している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item2" onchange="updateProgress()">
+                        <label for="item2">②【毎日】当日の入金予定と出金予定を朝一でチェックしている</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item3" onchange="updateProgress()">
+                        <label for="item3">③【週1回】週次資金繰り表を更新し、予測と実績のズレを分析している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item4" onchange="updateProgress()">
+                        <label for="item4">④【週1回】売掛金の回収状況を確認し、遅延がないかチェックしている</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- セクション2：月次の確認項目 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">📊</span> セクション2：月次の確認項目</h2>
+                <ul class="checklist">
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item5" onchange="updateProgress()">
+                        <label for="item5">⑤【月1回】必要運転資金を計算し、適正水準を維持しているか確認している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item6" onchange="updateProgress()">
+                        <label for="item6">⑥【月1回】在庫回転日数を計算し、目標値（小売30日・製造45日・卸売60日）と比較している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item7" onchange="updateProgress()">
+                        <label for="item7">⑦【月1回】6ヶ月以上動いていない「死んだ在庫」をリスト化し、処分計画を立てている</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item8" onchange="updateProgress()">
+                        <label for="item8">⑧【月1回】銀行残高が月商の1.5倍以上あるか確認している（1.5倍未満なら要警戒）</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- セクション3：銀行・資金調達の確認項目 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">🏦</span> セクション3：銀行・資金調達の確認項目</h2>
+                <ul class="checklist">
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item9" onchange="updateProgress()">
+                        <label for="item9">⑨【常時】必要運転資金は「短期継続融資」または「専用当座貸越」で借りている（証書貸付はNG）</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item10" onchange="updateProgress()">
+                        <label for="item10">⑩【3ヶ月に1回】取引銀行に最新の試算表と資金繰り表を提出し、信頼関係を維持している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item11" onchange="updateProgress()">
+                        <label for="item11">⑪【半年に1回】3行以上の銀行と取引し、資金調達のリスク分散ができている</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item12" onchange="updateProgress()">
+                        <label for="item12">⑫【年1回】事業計画書を更新し、銀行に将来の成長ストーリーを説明できる状態にしている</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- セクション4：キャッシュフロー改善の実行項目 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">💰</span> セクション4：キャッシュフロー改善の実行項目</h2>
+                <ul class="checklist">
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item13" onchange="updateProgress()">
+                        <label for="item13">⑬【四半期に1回】取引先に早期決済割引（2%割引で10日短縮など）を提案している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item14" onchange="updateProgress()">
+                        <label for="item14">⑭【四半期に1回】請求書のクレジットカード払いを導入し、回収サイクルを短縮している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item15" onchange="updateProgress()">
+                        <label for="item15">⑮【半年に1回】仕入先に支払いサイトの延長交渉を行い、Win-Winの条件を提案している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item16" onchange="updateProgress()">
+                        <label for="item16">⑯【四半期に1回】3～6ヶ月動いていない「眠っている在庫」をセール販売で現金化している</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- セクション5：リスク管理・早期警戒の項目 -->
+            <div class="section">
+                <h2 class="section-title"><span class="icon">⚠️</span> セクション5：リスク管理・早期警戒の項目</h2>
+                <ul class="checklist">
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item17" onchange="updateProgress()">
+                        <label for="item17">⑰【月1回】債務償還年数を計算し、5年以内（安全圏）を維持しているか確認している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item18" onchange="updateProgress()">
+                        <label for="item18">⑱【月1回】インタレスト・カバレッジ・レシオ（ICR）を計算し、2.0以上（安全圏）を維持している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item19" onchange="updateProgress()">
+                        <label for="item19">⑲【月1回】資金繰り表を3ヶ月先まで予測し、資金ショートのリスクを事前に把握している</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="item20" onchange="updateProgress()">
+                        <label for="item20">⑳【常時】資金繰りに不安を感じたら、すぐに専門家（税理士・商工会議所・よろず支援拠点）に相談している</label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3>🎉 20項目すべてクリアできましたか？</h3>
+            <p>このチェックリストを習慣化することで、資金ショートのリスクは大幅に減少します。</p>
+            <p>週に1回、このページを開いて確認する習慣をつけましょう。</p>
+            <p class="book-info">📚 書籍：「夜も眠れない資金ショートの不安を解消！中小企業社長のための黒字倒産防止マニュアル」</p>
+            <p>著者：成瀬歩 ｜ NEXT経営アカデミー</p>
+        </div>
+    </div>
+    
+    <script>
+        // チェックボックスの状態を保存・復元
+        document.addEventListener('DOMContentLoaded', function() {
+            // ローカルストレージから状態を復元
+            for (let i = 1; i <= 20; i++) {
+                const checkbox = document.getElementById('item' + i);
+                const saved = localStorage.getItem('item' + i);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                    checkbox.parentElement.classList.add('checked');
+                }
+            }
+            updateProgress();
+        });
+        
+        // プログレスバーの更新
+        function updateProgress() {
+            let checkedCount = 0;
+            for (let i = 1; i <= 20; i++) {
+                const checkbox = document.getElementById('item' + i);
+                if (checkbox.checked) {
+                    checkedCount++;
+                    checkbox.parentElement.classList.add('checked');
+                    localStorage.setItem('item' + i, 'true');
+                } else {
+                    checkbox.parentElement.classList.remove('checked');
+                    localStorage.setItem('item' + i, 'false');
+                }
+            }
+            
+            const percentage = Math.round((checkedCount / 20) * 100);
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '% 完了 (' + checkedCount + '/20)';
+        }
+        
+        // チェックリストアイテムをクリックでチェックボックスをトグル
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (e.target.type !== 'checkbox') {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                    updateProgress();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
